@@ -202,7 +202,11 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
-<body>
+<body class="dw-leadcap-page">
+<style>
+  /* Oculta el formulario viejo web3forms solo en esta herramienta (reemplazado por lead-capture.js). */
+  body.dw-leadcap-page #tp-lead { display: none !important; }
+</style>
 <div class="tp-topbar">DIAGNÓSTICO GRATUITO &middot; <b>RESULTADO INMEDIATO</b><span class="tp-hide-sm"> &middot; BOGOTÁ, COLOMBIA</span></div>
 <header class="tp-header" id="tpHeader">
   <div class="tp-header-in">
@@ -290,8 +294,34 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
     <a href="https://serviciosapc.site" target="_blank" rel="noopener">serviciosapc.site</a>
   </nav>
 </footer>
+<script>window.DW_LEAD_CONFIG = { endpoint: "https://script.google.com/macros/s/REEMPLAZAR_CON_TU_ENDPOINT/exec", herramienta: "visibilidad-local-google-maps", nombreHerramienta: "Checklist de Visibilidad Local", versionAviso: "v1" };</script>
 <script src="../assets/tools-data.js" defer></script>
 <script src="../assets/tool-page.js" defer></script>
+<script src="../herramientas/lead-capture.js" defer></script>
+<script>
+/* P1 condicional: si "No tengo ficha", ocultar P2-P6 (solo p?gina 01). */
+(function(){
+  function apply(){
+    var p1 = document.getElementById('tpf-p1');
+    if(!p1) return;
+    var hide = p1.value === 'No tengo ficha';
+    ['p2','p3','p4','p5','p6'].forEach(function(name){
+      var el = document.getElementById('tpf-' + name);
+      if(!el) return;
+      var field = el.closest('.dw-field') || el.closest('.tp-field') || el.parentElement;
+      if(field) field.style.display = hide ? 'none' : '';
+      if(hide){ el.value = 'No'; el.disabled = true; }
+      else { el.disabled = false; if(el.value === 'No' && !el.dataset.touched){ el.value = ''; } }
+    });
+  }
+  document.addEventListener('change', function(e){
+    if(!e || !e.target) return;
+    if(e.target.id === 'tpf-p1') apply();
+    if(/^tpf-p[2-6]$/.test(e.target.id)) e.target.dataset.touched = '1';
+  });
+  document.addEventListener('DOMContentLoaded', function(){ apply(); setTimeout(apply, 300); setTimeout(apply, 900); });
+})();
+</script>
 <script>
 (function(){
   var h=document.getElementById('tpHeader'),b=document.querySelector('[data-nav-toggle]');
