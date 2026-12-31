@@ -61,6 +61,7 @@
     }
     status.textContent = '';
     var r = tool.calc(values);
+    if (window.DWLead && typeof window.DWLead.setResult === 'function') { var _nf = (values.p1 === 'No tengo ficha'); window.DWLead.setResult(Object.assign({}, r)); if (typeof window.DWLead.setExtra === 'function') window.DWLead.setExtra({ sector: values.sector || '', link_ficha: values.link_ficha || values.maps || '', respuestas: ['p1='+(values.p1||''),'p2='+(_nf?'NA':(values.p2||'')),'p3='+(_nf?'NA':(values.p3||'')),'p4='+(_nf?'NA':(values.p4||'')),'p5='+(_nf?'NA':(values.p5||'')),'p6='+(_nf?'NA':(values.p6||''))].filter(function(x){return x.slice(-1)!=='=';}).join(';') }); }
     var bullets = r.bullets.map(function (b) {
       return '<li class="' + (b.gap ? 'is-gap' : '') + '">' + esc(b.t) + '</li>';
     }).join('');

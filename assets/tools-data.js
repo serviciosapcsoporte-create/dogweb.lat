@@ -15,30 +15,81 @@ window.DW_TOOLS = (function () {
       title: 'Checklist de Visibilidad Local y Google Maps',
       sub: '5 minutos para saber si su negocio aparece cuando lo buscan en su zona.',
       fields: [
-        { name: 'negocio', label: 'Nombre del negocio', type: 'text', placeholder: 'Ej. Café La 85' },
-        { name: 'sector', label: 'Sector', type: 'select', options: ['Retail / comercio', 'Clínica / consultorio', 'Restaurante / cafetería', 'Gimnasio / spa', 'Servicios profesionales', 'Otro'] },
-        { name: 'zona', label: 'Zona o barrio', type: 'text', placeholder: 'Ej. Chapinero, Bogotá' },
-        { name: 'maps', label: 'Link de Maps o perfil en redes', type: 'text', placeholder: 'Pega el enlace o escribe «no tengo»' }
+        { name: 'negocio', label: 'Nombre del negocio', type: 'text', placeholder: 'Ej. Caf? La 85' },
+        { name: 'zona', label: 'Zona o barrio', type: 'text', placeholder: 'Ej. Chapinero, Bogot?' },
+        { name: 'sector', label: 'Sector (opcional)', type: 'select', options: ['Retail / comercio', 'Cl?nica / consultorio', 'Restaurante / cafeter?a', 'Gimnasio / spa', 'Servicios profesionales', 'Otro'] },
+        { name: 'link_ficha', label: 'Enlace de tu ficha o perfil (opcional)', type: 'text', placeholder: 'Pega el enlace de Google Maps o tu perfil' },
+        { name: 'p1', label: '?Tienes tu ficha de Google Business Profile reclamada y la administras?', type: 'select', options: ['No tengo ficha', 'Tengo ficha pero no la administro', 'S?, la administro'] },
+        { name: 'p2', label: '?La categor?a principal y el nombre de la ficha describen tu negocio real (sin palabras de m?s)?', type: 'select', options: ['S?', 'No'] },
+        { name: 'p3', label: '?Tu tel?fono, direcci?n y horarios est?n actualizados y son iguales a los de tu web y redes?', type: 'select', options: ['S?', 'No'] },
+        { name: 'p4', label: '?Tienes fotos recientes (?ltimos 3 meses) de tu negocio o productos?', type: 'select', options: ['S?', 'No'] },
+        { name: 'p5', label: '?Tienes al menos 10 rese?as y respondes las que recibes?', type: 'select', options: ['S?', 'No'] },
+        { name: 'p6', label: '?Publicas novedades, ofertas o productos/servicios en tu ficha?', type: 'select', options: ['S?', 'No'] }
       ],
       calc: function (v) {
-        var hasMap = /https?:|google|maps|instagram|facebook/i.test(v.maps || '');
-        var pts = 0, bullets = [];
-        if ((v.negocio || '').trim().length > 2) { pts += 1; bullets.push({ t: 'Nombre de negocio definido' }); }
-        else bullets.push({ t: 'Falta el nombre del negocio', gap: true });
-        if (v.sector) { pts += 1; bullets.push({ t: 'Sector identificado: ' + v.sector }); }
-        else bullets.push({ t: 'Sin sector definido', gap: true });
-        if ((v.zona || '').trim().length > 2) { pts += 1; bullets.push({ t: 'Zona de búsqueda: ' + v.zona }); }
-        else bullets.push({ t: 'Sin zona: Google no sabe dónde mostrarte', gap: true });
-        if (hasMap) { pts += 1; bullets.push({ t: 'Perfil o enlace detectado' }); }
-        else bullets.push({ t: 'Sin perfil de Maps/redes detectable', gap: true });
-        if ((v.negocio || '').trim().length > 2 && hasMap) { pts += 1; bullets.push({ t: 'Datos listos para conectar reseñas y ficha' }); }
-        else bullets.push({ t: 'Ficha sin conexión con la web', gap: true });
+        var p1 = v.p1 || '';
+        var noFicha = p1 === 'No tengo ficha';
+        var p1ok = p1 === 'S?, la administro';
+        var p2ok = !noFicha && v.p2 === 'S?';
+        var p3ok = !noFicha && v.p3 === 'S?';
+        var p4ok = !noFicha && v.p4 === 'S?';
+        var p5ok = !noFicha && v.p5 === 'S?';
+        var p6ok = !noFicha && v.p6 === 'S?';
+        var pts = (p1ok ? 1 : 0) + (p2ok ? 1 : 0) + (p3ok ? 1 : 0) + (p4ok ? 1 : 0) + (p5ok ? 1 : 0) + (p6ok ? 1 : 0);
+        var bullets = [];
+
+        if (noFicha) {
+          bullets.push({ t: 'Brecha: no tienes ficha de Google. Primer paso: crear y verificar tu ficha.', gap: true });
+        } else if (p1ok) {
+          bullets.push({ t: 'OK: ficha reclamada y administrada por ti.', gap: false });
+        } else {
+          bullets.push({ t: 'Brecha: tienes ficha pero no la administras. Recl?mala para controlar la informaci?n.', gap: true });
+        }
+
+        if (noFicha) {
+          bullets.push({ t: 'Brecha: sin ficha, no hay categor?a ni nombre que revisar todav?a.', gap: true });
+          bullets.push({ t: 'Brecha: sin ficha, no hay datos (tel?fono, direcci?n, horarios) para validar.', gap: true });
+          bullets.push({ t: 'Brecha: sin ficha, no hay fotos recientes publicadas.', gap: true });
+          bullets.push({ t: 'Brecha: sin ficha, no hay rese?as que gestionar.', gap: true });
+          bullets.push({ t: 'Brecha: sin ficha, no hay novedades ni publicaciones activas.', gap: true });
+        } else {
+          bullets.push(p2ok
+            ? { t: 'OK: categor?a y nombre alineados con tu negocio real.', gap: false }
+            : { t: 'Brecha: revisa categor?a y nombre para que describan tu negocio real (sin palabras de m?s).', gap: true });
+          bullets.push(p3ok
+            ? { t: 'OK: tel?fono, direcci?n y horarios consistentes en tus canales.', gap: false }
+            : { t: 'Brecha: tel?fono, direcci?n u horarios no est?n consistentes en todos tus canales.', gap: true });
+          bullets.push(p4ok
+            ? { t: 'OK: tienes fotos recientes de tu negocio o productos.', gap: false }
+            : { t: 'Brecha: faltan fotos recientes (?ltimos 3 meses) de tu negocio o productos.', gap: true });
+          bullets.push(p5ok
+            ? { t: 'OK: tienes rese?as y respondes las que recibes.', gap: false }
+            : { t: 'Brecha: faltan rese?as o respuestas a las rese?as recibidas.', gap: true });
+          bullets.push(p6ok
+            ? { t: 'OK: publicas novedades, ofertas o productos/servicios en tu ficha.', gap: false }
+            : { t: 'Brecha: no publicas novedades, ofertas o productos/servicios en tu ficha.', gap: true });
+        }
+
+        var zona = (v.zona || 'tu zona').trim();
+        var negocio = (v.negocio || 'tu negocio').trim();
+        var finding;
+        if (noFicha) {
+          finding = 'Lectura seg?n tus respuestas: ' + negocio + ' a?n no tiene una ficha de Google para administrar. El primer paso es crearla y verificarla para empezar a aparecer en b?squedas locales de ' + zona + '.';
+        } else if (pts <= 2) {
+          finding = 'Lectura seg?n tus respuestas: hay se?ales locales importantes por completar para que ' + negocio + ' sea m?s f?cil de encontrar en ' + zona + '.';
+        } else if (pts <= 4) {
+          finding = 'Lectura seg?n tus respuestas: ya tienes una base, pero a?n hay se?ales locales por ajustar para que ' + negocio + ' gane claridad en b?squedas de ' + zona + '.';
+        } else {
+          finding = 'Lectura seg?n tus respuestas: tienes una base s?lida de se?ales locales. El siguiente paso es pulir detalles y mantener la ficha activa en ' + zona + '.';
+        }
+
         return {
-          score: pts + '/5', scoreLabel: 'NIVEL DE VISIBILIDAD LOCAL',
-          finding: hasMap ? 'Su perfil existe, pero ' + (pts < 4 ? 'le faltan señales locales para posicionar en «' + esc(v.zona || 'su zona') + '».' : 'conviene revisar reseñas y enlaces para subir el nivel.')
-                          : 'Sin perfil detectable en Maps/redes: sus clientes no pueden encontrarlo en búsquedas de «' + esc(v.zona || 'su zona') + '».',
+          score: pts + '/6',
+          total: 6,
+          scoreLabel: 'LECTURA SEG?N TUS RESPUESTAS',
+          finding: finding,
           bullets: bullets,
-          wa: 'Hola Alejandro, hice el Checklist de Visibilidad Local. Mi negocio es ' + (v.negocio || 'N/D') + ' (' + (v.sector || 'N/D') + ') en ' + (v.zona || 'N/D') + '. Resultado: ' + pts + '/5. ¿Revisamos mi ficha 15 minutos?'
+          wa: 'Hola Alejandro, hice el Checklist de Visibilidad Local. Mi negocio es ' + (v.negocio || 'N/D') + ' (' + (v.sector || 'N/D') + ') en ' + (v.zona || 'N/D') + '. Saqu? ' + pts + ' de 6. ?Revisamos mi ficha 15 minutos?'
         };
       }
     },
