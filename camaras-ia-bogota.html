@@ -23,34 +23,49 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué son las cámaras con IA offline-first?","acceptedAnswer":{"@type":"Answer","text":"Cámaras que procesan video internamente sin necesidad de internet. Con tecnología YOLO detectan personas, cuentan flujos, detectan anomalías operativas y sincronizan datos de caja — todo en el mismo equipo."}},{"@type":"Question","name":"¿Qué incluye la Plantilla KPI de Conversión Offline?","acceptedAnswer":{"@type":"Answer","text":"Tracking de personas detectadas, tasa de captación, tasa de conversión, ticket promedio, ventas totales, oportunidades perdidas, clics orgánicos, posición en Google y ROI estimado del SEO. 100% gratuita."}},{"@type":"Question","name":"¿Ofrecen diagnóstico gratuito?","acceptedAnswer":{"@type":"Answer","text":"Sí. Agenda una sesión con Alejandro donde revisamos tus cámaras actuales o diseñamos la instalación ideal para tu negocio en Bogotá. Sin costo."}}]}
 </script>
 <style>
+/* Paleta unificada con index.html (referencia aprobada) */
+:root{
+  --dw-bg:#FAFAF8; --dw-ink:#0F172A; --dw-muted:#5B6472; --dw-white:#FFFFFF; --dw-black:#000000;
+  --dw-accent:#0F2C59; --dw-navy-hover:#123a73; --dw-line:rgba(15,23,42,.10);
+  --dw-wa:#25D366; --dw-wa-hover:#1FB855; --dw-dark-ink:#04150c;
+  --dw-header-bg:#030711; --dw-dark-bg:#FFFFFF;
+  --dw-navy-a06:rgba(15,44,89,.06); --dw-green-a2:rgba(37,211,102,.2);
+  --dw-green-a25:rgba(37,211,102,.25); --dw-green-a3:rgba(37,211,102,.3); --dw-green-a5:rgba(37,211,102,.5);
+  --dw-white-a75:rgba(255,255,255,.75);
+  --dw-dark:#030711; --dw-dark-2:#071120; --dw-dark-3:#0f233c;
+  --dw-on-dark:#F8FAFC; --dw-on-dark-muted:#CBD5E1;
+  --dw-orange-light:#fb923c; --dw-orange-a12:rgba(234,88,12,.12); --dw-orange-a45:rgba(251,146,60,.45);
+  --dw-white-a08:rgba(255,255,255,.08);
+}
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{background-color:var(--dw-bg);color:var(--dw-ink);font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
 a{color:var(--dw-wa);text-decoration:none;}
 a:hover{text-decoration:underline;}
-.topbar{background:var(--dw-accent);color:var(--dw-white);font-size:11px;letter-spacing:.08em;padding:.5rem 2rem;display:flex;justify-content:center;gap:.6rem;}
+.topbar{background:var(--dw-dark);color:var(--dw-on-dark-muted);font-size:11px;letter-spacing:.08em;padding:.5rem 2rem;display:flex;justify-content:center;gap:.6rem;border-bottom:1px solid rgba(255,255,255,.06);}
 .topbar b{color:var(--dw-wa);}
-header{position:sticky;top:0;background:var(--dw-header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--dw-line);padding:.6rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:100;}
-.logo{font-size:1.4rem;font-weight:800;color:var(--dw-ink);}
+header{position:sticky;top:0;background:var(--dw-dark);backdrop-filter:blur(14px);border-bottom:1px solid var(--dw-white-a08);padding:.6rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:100;}
+.logo{font-size:1.4rem;font-weight:800;color:var(--dw-on-dark);}
 .logo span{color:var(--dw-wa);}
 nav ul{display:flex;list-style:none;gap:1.5rem;align-items:center;}
-nav a{color:var(--dw-muted);font-size:.9rem;font-weight:500;}
-nav a:hover{color:var(--dw-wa);}
-.btn-cta{background:var(--dw-wa);color:var(--dw-black);padding:.5rem 1rem;border-radius:8px;font-weight:700;font-size:.9rem;}
+nav a{color:var(--dw-on-dark-muted);font-size:.9rem;font-weight:500;}
+nav a:hover{color:var(--dw-on-dark);}
+.btn-cta{background:var(--dw-wa);color:var(--dw-dark-ink);padding:.5rem 1rem;border-radius:8px;font-weight:700;font-size:.9rem;}
 .btn-cta:hover{background:var(--dw-wa-hover);}
-.hero{text-align:center;padding:5rem 2rem 3rem;max-width:900px;margin:0 auto;}
-h1{font-size:2.6rem;font-weight:900;line-height:1.15;margin-bottom:1.2rem;letter-spacing:-.02em;}
+.hero{text-align:center;padding:5rem 2rem 3rem;max-width:none;margin:0;background:radial-gradient(circle at 68% 44%, var(--dw-dark-3) 0%, var(--dw-dark-2) 52%, var(--dw-dark) 100%);border-bottom:1px solid var(--dw-white-a08);}
+.hero > *{max-width:900px;margin-left:auto;margin-right:auto;}
+h1{font-size:2.6rem;font-weight:900;line-height:1.15;margin-bottom:1.2rem;letter-spacing:-.02em;color:var(--dw-on-dark);}
 h1 span{color:var(--dw-wa);}
-.tagline{background:var(--dw-navy-a06);color:var(--dw-wa);border:1px solid var(--dw-green-a2);padding:.4rem 1rem;border-radius:20px;font-size:.85rem;font-weight:600;display:inline-block;margin-bottom:1.2rem;}
-.hero-sub{font-size:1.1rem;color:var(--dw-muted);max-width:600px;margin:0 auto 2rem;}
+.tagline{background:var(--dw-orange-a12);color:var(--dw-orange-light);border:1px solid var(--dw-orange-a45);padding:.4rem 1rem;border-radius:20px;font-size:.85rem;font-weight:600;display:inline-block;margin-bottom:1.2rem;}
+.hero-sub{font-size:1.1rem;color:var(--dw-on-dark-muted);max-width:600px;margin:0 auto 2rem;}
 .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
-.btn-primary{background:var(--dw-wa);color:var(--dw-black);padding:.8rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;}
+.btn-primary{background:var(--dw-wa);color:var(--dw-dark-ink);padding:.8rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;}
 .btn-primary:hover{background:var(--dw-wa-hover);}
-.btn-secondary{background:transparent;color:var(--dw-ink);border:1px solid var(--dw-line);padding:.8rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;}
-.btn-secondary:hover{background:var(--dw-ink);color:var(--dw-black);}
-.stats{display:flex;justify-content:center;gap:2rem;margin-top:2rem;border-top:1px solid var(--dw-line);padding-top:1.5rem;}
-.stats h2{font-size:2rem;color:var(--dw-wa);font-weight:800;}
-.stats p{font-size:.8rem;color:var(--dw-muted);margin-top:.2rem;}
+.btn-secondary{background:transparent;color:var(--dw-on-dark);border:1px solid rgba(255,255,255,.4);padding:.8rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;}
+.btn-secondary:hover{background:rgba(255,255,255,.08);color:var(--dw-on-dark);}
+.stats{display:flex;justify-content:center;gap:2rem;margin-top:2rem;border-top:1px solid rgba(255,255,255,.16);padding-top:1.5rem;}
+.stats h2{font-size:2rem;color:var(--dw-orange-light);font-weight:800;}
+.stats p{font-size:.8rem;color:var(--dw-on-dark-muted);margin-top:.2rem;}
 section{padding:4rem 2rem;max-width:1240px;margin:0 auto;}
 h2{font-size:2rem;font-weight:800;margin-bottom:1rem;}
 h2 em{color:var(--dw-wa);font-style:normal;}
