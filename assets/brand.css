@@ -5,13 +5,22 @@
 :root{
   --dw-bg:#FAFAF8;
   --dw-surface:#FFFFFF;
-  --dw-surface-alt:#F3F5F4;
+  --dw-surface-alt:#F2F1EC;
   --dw-ink:#0F172A;
   --dw-navy:#0F2C59;
   --dw-muted:#5B6472;
   --dw-green:#25D366;
   --dw-green-hover:#1FB855;
   --dw-gold:#FFD100;
+  --dw-orange:#ea580c;
+  --dw-orange-light:#fb923c;
+  --dw-orange-a12:rgba(234,88,12,.12);
+  --dw-orange-a45:rgba(251,146,60,.45);
+  --dw-dark:#030711;
+  --dw-dark-2:#071120;
+  --dw-dark-3:#0f233c;
+  --dw-on-dark:#F8FAFC;
+  --dw-on-dark-muted:#CBD5E1;
   --dw-border:rgba(15,23,42,.10);
   --dw-border-strong:rgba(15,44,89,.22);
   --dw-focus-ring:rgba(15,44,89,.35);
