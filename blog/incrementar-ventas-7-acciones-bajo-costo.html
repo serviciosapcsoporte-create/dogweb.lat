@@ -81,8 +81,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.92);backdr
 nav ul{display:flex;list-style:none;gap:1.6rem;align-items:center}
 nav a{color:var(--text-muted);text-decoration:none;font-size:.95rem;font-weight:600}
 nav a:hover{color:var(--navy)}
-nav a.btn-cta{background:var(--accent);color:#04150c;padding:.72rem 1.15rem;border-radius:999px;font-weight:800;border:2px solid var(--accent);text-decoration:none;transition:transform 160ms var(--ease-out),opacity 160ms var(--ease-out)}
-nav a.btn-cta:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#04150c}
+nav a.btn-cta{background:var(--accent);color:var(--dw-ink-on-green);padding:.72rem 1.15rem;border-radius:999px;font-weight:800;border:2px solid var(--accent);text-decoration:none;transition:transform 160ms var(--ease-out),opacity 160ms var(--ease-out)}
+nav a.btn-cta:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--dw-ink-on-green)}
 nav a.btn-cta:active{transform:scale(.97)}
 .article-head{padding:2.5rem 0 1rem;text-align:left}
 .article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:rgba(15,44,89,.06);border:1px solid rgba(15,44,89,.18);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
@@ -96,9 +96,9 @@ nav a.btn-cta:active{transform:scale(.97)}
 .article-body li{margin-bottom:.45rem}
 .article-body strong{color:var(--text-main)}
 .article-body a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
-.note{background:#fff;border:1px solid var(--border-color);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0;color:var(--text-muted);box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.note{background:var(--bg-secondary);border:1px solid var(--border-color);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0;color:var(--text-muted);box-shadow:0 6px 20px rgba(15,23,42,.04)}
 .note strong{color:var(--text-main)}
-footer{border-top:1px solid var(--border-color);padding:2rem 1.5rem;background:#fff}
+footer{border-top:1px solid var(--border-color);padding:2rem 1.5rem;background:var(--bg-secondary)}
 .footer-container{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-info p{color:var(--text-muted);font-size:.9rem}
 .footer-links a{color:var(--text-muted);font-size:.9rem;margin-left:1.2rem;text-decoration:none}
@@ -196,7 +196,7 @@ footer{border-top:1px solid var(--border-color);padding:2rem 1.5rem;background:#
   descent-override: 25.06%;
   line-gap-override: 0%;
 }
-:root{--font-sans:'Plus Jakarta Sans','PJS Fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-mono:Consolas,'Courier New',monospace;--dw-bg:#FAFAF8;--dw-ink:#0F172A;--dw-muted:#5B6472;--dw-accent:#0F2C59;--dw-wa:#25d366;--dw-ease:cubic-bezier(0.23,1,0.32,1);}
+:root{--font-sans:'Plus Jakarta Sans','PJS Fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-mono:Consolas,'Courier New',monospace;--dw-bg:var(--bg-primary);--dw-ink:var(--text-main);--dw-muted:var(--text-muted);--dw-accent:var(--navy);--dw-wa:var(--accent);--dw-ease:cubic-bezier(0.23,1,0.32,1);}
 body{font-family:var(--font-sans);}
 code,pre,kbd,.dw-mono{font-family:var(--font-mono);}
 </style>
