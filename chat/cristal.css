@@ -121,6 +121,7 @@
   border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none;
 }
 .cr-text:focus { border-color: #0891b2; }
+.cr-text:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
 .cr-sendbtn {
   background: #0891b2; border: none; color: #fff; width: 40px; border-radius: 10px;
   cursor: pointer; font-size: 14px;
@@ -139,6 +140,7 @@
   border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none; width: 100%;
 }
 .cr-input:focus { border-color: #0891b2; }
+.cr-input:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }
 .cr-send {
   background: #0891b2; color: #fff; border: none; border-radius: 10px;
   padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
