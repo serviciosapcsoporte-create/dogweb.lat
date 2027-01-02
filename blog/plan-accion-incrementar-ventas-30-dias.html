@@ -59,11 +59,15 @@
 
 <link rel="stylesheet" href="../assets/brand.css">
 <style>
-/* Articulo blog - sistema claro B2B (lote blog) */
+/* Articulo blog - sistema claro B2B (paleta unificada con index.html) */
 :root{
   --bg-primary:#FAFAF8; --bg-secondary:#FFFFFF; --accent:#25D366; --accent-hover:#1FB855;
   --text-main:#0F172A; --text-muted:#5B6472; --navy:#0F2C59; --border-color:rgba(15,23,42,.10);
   --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --dw-dark:#030711; --dw-dark-2:#071120; --dw-dark-3:#0f233c;
+  --dw-on-dark:#F8FAFC; --dw-on-dark-muted:#CBD5E1;
+  --dw-orange-light:#fb923c; --dw-orange-a12:rgba(234,88,12,.12); --dw-orange-a45:rgba(251,146,60,.45);
+  --dw-white-a08:rgba(255,255,255,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -71,21 +75,21 @@ body{background:var(--bg-primary);color:var(--text-main);font-family:'Inter','In
 a{color:var(--navy)}
 img{max-width:100%;height:auto;display:block}
 .container{max-width:860px;margin:0 auto;padding:0 1.5rem}
-header{position:sticky;top:0;z-index:100;background:var(--dw-glass-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-color)}
+header{position:sticky;top:0;z-index:100;background:var(--dw-dark);backdrop-filter:blur(14px);border-bottom:1px solid var(--dw-white-a08)}
 .nav-container{max-width:1120px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;color:var(--text-main);text-decoration:none;font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
-.logo span{color:var(--navy)}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;color:var(--dw-on-dark);text-decoration:none;font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
+.logo span{color:var(--accent)}
 .logo img{height:38px;width:auto}
 nav ul{display:flex;list-style:none;gap:1.6rem;align-items:center}
-nav a{color:var(--text-muted);text-decoration:none;font-size:.95rem;font-weight:600}
-nav a:hover{color:var(--navy)}
+nav a{color:var(--dw-on-dark-muted);text-decoration:none;font-size:.95rem;font-weight:600}
+nav a:hover{color:var(--dw-on-dark)}
 nav a.btn-cta{background:var(--accent);color:var(--dw-ink-on-green);padding:.72rem 1.15rem;border-radius:999px;font-weight:800;border:2px solid var(--accent);text-decoration:none;transition:transform 160ms var(--ease-out),opacity 160ms var(--ease-out)}
 nav a.btn-cta:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--dw-ink-on-green)}
 nav a.btn-cta:active{transform:scale(.97)}
-.article-head{padding:2.5rem 0 1rem;text-align:left}
-.article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--dw-navy-a06);border:1px solid var(--dw-navy-a18);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
-.article-head h1{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.15;margin:0 0 .8rem;color:var(--text-main);letter-spacing:-.02em}
-.article-head .meta{color:var(--text-muted);font-size:.95rem}
+.article-head{padding:2rem 1.5rem;text-align:left;background:radial-gradient(circle at 68% 44%, var(--dw-dark-3) 0%, var(--dw-dark-2) 52%, var(--dw-dark) 100%);border:1px solid var(--dw-white-a08);border-radius:16px;margin:1.5rem 0 0}
+.article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dw-orange-light);background:var(--dw-orange-a12);border:1px solid var(--dw-orange-a45);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
+.article-head h1{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.15;margin:0 0 .8rem;color:var(--dw-on-dark);letter-spacing:-.02em}
+.article-head .meta{color:var(--dw-on-dark-muted);font-size:.95rem}
 .article-body{padding:1rem 0 3rem}
 .article-body h2{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.5rem;margin:2.2rem 0 .9rem;color:var(--text-main);line-height:1.2}
 .article-body h3{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
