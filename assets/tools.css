@@ -74,7 +74,7 @@ a.dw-tool-card{text-decoration:none;color:inherit;}
 .dw-free-block h2{font-family:'Plus Jakarta Sans','PJS Fallback',sans-serif;font-size:1.25rem;margin:0 0 .4rem;color:var(--dw-ink,#0F172A);}
 .dw-free-block > p{font-size:.85rem;color:var(--dw-muted,#5B6472);margin:0 0 1rem;}
 .dw-free-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;}
-.dw-free-link{display:block;background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:10px;padding:.8rem .9rem;
+.dw-free-link{display:block;background:var(--dw-surface,#FFFFFF);border:1px solid rgba(15,23,42,.1);border-radius:10px;padding:.8rem .9rem;
   text-decoration:none;color:var(--dw-ink,#0F172A);font-size:.82rem;line-height:1.4;
   transition:transform 200ms var(--dw-ease,#ease),opacity 200ms var(--dw-ease,#ease);}
 .dw-free-link:hover{transform:translateY(-2px);}
