@@ -24,6 +24,24 @@
   --dw-shadow:0 8px 28px rgba(15,23,42,.06);
   --dw-ease:cubic-bezier(0.23,1,0.32,1);
   --dw-max:1120px;
+  --dw-text-body:#334155;
+  --dw-surface-tint:#F1F5F3;
+  --dw-surface-cool:#F8FAFC;
+  --dw-surface-mint:#E9EFED;
+  --dw-line-light:#E5E7EB;
+  --dw-glass-bg:rgba(250,250,248,.92);
+  --dw-ink-a04:rgba(15,23,42,.04);
+  --dw-ink-a06:rgba(15,23,42,.06);
+  --dw-ink-a08:rgba(15,23,42,.08);
+  --dw-ink-a09:rgba(15,23,42,.09);
+  --dw-navy-a04:rgba(15,44,89,.04);
+  --dw-navy-a06:rgba(15,44,89,.06);
+  --dw-navy-a16:rgba(15,44,89,.16);
+  --dw-navy-a18:rgba(15,44,89,.18);
+  --dw-navy-a28:rgba(15,44,89,.28);
+  --dw-green-a16:rgba(37,211,102,.16);
+  --dw-green-a35:rgba(37,211,102,.35);
+  --dw-white-a12:rgba(255,255,255,.12);
 }
 
 /* Base tipográfica (opt-in envolviendo con .dw-brand) */
@@ -36,11 +54,11 @@
 .dw-brand .dw-container{max-width:var(--dw-max);margin:0 auto;padding:0 1.25rem;}
 
 /* Eyebrow / badge (dorado solo puntual) */
-.dw-eyebrow{display:inline-flex;align-items:center;gap:.45rem;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dw-navy);background:rgba(15,44,89,.06);border:1px solid var(--dw-border-strong);border-radius:999px;padding:.38rem .85rem;}
+.dw-eyebrow{display:inline-flex;align-items:center;gap:.45rem;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dw-navy);background:var(--dw-navy-a06);border:1px solid var(--dw-border-strong);border-radius:999px;padding:.38rem .85rem;}
 .dw-badge-gold{display:inline-flex;align-items:center;font:700 10px Consolas,'Courier New',monospace;letter-spacing:.08em;color:var(--dw-gold-ink);background:var(--dw-gold-bg);border:1px solid var(--dw-gold-border);border-radius:999px;padding:.28rem .65rem;}
 
 /* Cards */
-.dw-card{background:var(--dw-surface);border:1px solid var(--dw-border);border-radius:var(--dw-radius);box-shadow:0 6px 20px rgba(15,23,42,.04);}
+.dw-card{background:var(--dw-surface);border:1px solid var(--dw-border);border-radius:var(--dw-radius);box-shadow:0 6px 20px var(--dw-ink-a04);}
 .dw-card-pad{padding:1.35rem;}
 
 /* CTA primario (WhatsApp/acción) */

@@ -54,7 +54,7 @@ body{background:var(--bg-primary);color:var(--text-main);font-family:'Inter','In
 a{color:var(--navy)}
 img{max-width:100%;height:auto;display:block}
 .container{max-width:860px;margin:0 auto;padding:0 1.5rem}
-header{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-color)}
+header{position:sticky;top:0;z-index:100;background:var(--dw-glass-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-color)}
 .nav-container{max-width:1120px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;color:var(--text-main);text-decoration:none;font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
 .logo span{color:var(--navy)}
@@ -66,18 +66,18 @@ nav a.btn-cta{background:var(--accent);color:var(--dw-ink-on-green);padding:.72r
 nav a.btn-cta:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--dw-ink-on-green)}
 nav a.btn-cta:active{transform:scale(.97)}
 .article-head{padding:2.5rem 0 1rem;text-align:left}
-.article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:rgba(15,44,89,.06);border:1px solid rgba(15,44,89,.18);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
+.article-head .tagline,.tagline{display:inline-flex;align-items:center;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--dw-navy-a06);border:1px solid var(--dw-navy-a18);border-radius:999px;padding:.38rem .85rem;margin-bottom:1rem}
 .article-head h1{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.15;margin:0 0 .8rem;color:var(--text-main);letter-spacing:-.02em}
 .article-head .meta{color:var(--text-muted);font-size:.95rem}
 .article-body{padding:1rem 0 3rem}
 .article-body h2{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.5rem;margin:2.2rem 0 .9rem;color:var(--text-main);line-height:1.2}
 .article-body h3{font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif;font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
-.article-body p{margin-bottom:1.1rem;color:#334155}
-.article-body ul,.article-body ol{margin:0 0 1.2rem 1.3rem;color:#334155}
+.article-body p{margin-bottom:1.1rem;color:var(--dw-text-body)}
+.article-body ul,.article-body ol{margin:0 0 1.2rem 1.3rem;color:var(--dw-text-body)}
 .article-body li{margin-bottom:.45rem}
 .article-body strong{color:var(--text-main)}
 .article-body a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
-.note{background:var(--bg-secondary);border:1px solid var(--border-color);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0;color:var(--text-muted);box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.note{background:var(--bg-secondary);border:1px solid var(--border-color);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0;color:var(--text-muted);box-shadow:0 6px 20px var(--dw-ink-a04)}
 .note strong{color:var(--text-main)}
 footer{border-top:1px solid var(--border-color);padding:2rem 1.5rem;background:var(--bg-secondary)}
 .footer-container{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
@@ -228,7 +228,7 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
   </div>
 
   <figure style="margin:0 0 2rem;">
-    <img src="../assets/blog-seo-local-yolo.webp" alt="SEO local, visión YOLO y WhatsApp con IA en un negocio de Bogotá" width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);">
+    <img src="../assets/blog-seo-local-yolo.webp" alt="SEO local, visión YOLO y WhatsApp con IA en un negocio de Bogotá" width="1600" height="900" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--dw-white-a12);">
   </figure>
 
   <div class="article-body">
@@ -284,14 +284,14 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 <style>
 /* CTA articulo - light B2B */
 .cta-box{border-radius:20px;padding:2.2rem 1.5rem;text-align:center;margin:2rem 0}
-.cta-box.final-cta-theme{background:var(--bg-secondary);color:var(--text-main);border:1px solid var(--border-color);box-shadow:0 10px 30px rgba(15,23,42,.06);overflow:hidden}
+.cta-box.final-cta-theme{background:var(--bg-secondary);color:var(--text-main);border:1px solid var(--border-color);box-shadow:0 10px 30px var(--dw-ink-a06);overflow:hidden}
 .final-cta-theme h2,.final-cta-theme h3{color:var(--text-main);font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
 .cta-box.final-cta-theme p{color:var(--text-muted)}
 .wa-dynamic-container{display:flex;flex-direction:column;align-items:center;gap:.85rem}
-.wa-status-badge{display:inline-flex;align-items:center;gap:.55rem;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.08em;color:var(--navy);background:rgba(15,44,89,.06);border:1px solid rgba(15,44,89,.16);border-radius:999px;padding:.45rem .85rem}
-.wa-ping-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(37,211,102,.16);display:inline-block}
+.wa-status-badge{display:inline-flex;align-items:center;gap:.55rem;font:700 11px Consolas,'Courier New',monospace;letter-spacing:.08em;color:var(--navy);background:var(--dw-navy-a06);border:1px solid var(--dw-navy-a16);border-radius:999px;padding:.45rem .85rem}
+.wa-ping-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--dw-green-a16);display:inline-block}
 .wa-button-wrapper{position:relative;display:inline-flex}
-.wa-radar-ring{position:absolute;inset:-8px;border:2px solid rgba(37,211,102,.35);border-radius:999px;pointer-events:none}
+.wa-radar-ring{position:absolute;inset:-8px;border:2px solid var(--dw-green-a35);border-radius:999px;pointer-events:none}
 .wa-btn-dynamic{position:relative;display:inline-flex;align-items:center;gap:.7rem;background:var(--accent);color:var(--dw-ink-on-green);text-decoration:none;padding:.95rem 1.35rem;border-radius:999px;font-weight:800;border:2px solid var(--accent);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 160ms cubic-bezier(0.23,1,0.32,1)}
 .wa-btn-dynamic:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .wa-btn-dynamic:active{transform:scale(.97)}
@@ -327,7 +327,7 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 
 <style>
 /* === FREE BLOCK ARTICULO (scope) - light B2B === */
-.dw-free-block.dwfb-theme{background:var(--bg-secondary);color:var(--text-main);border:1px solid var(--border-color);border-radius:18px;padding:2rem;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.dw-free-block.dwfb-theme{background:var(--bg-secondary);color:var(--text-main);border:1px solid var(--border-color);border-radius:18px;padding:2rem;box-shadow:0 10px 30px var(--dw-ink-a06)}
 .dw-free-block.dwfb-theme h2{color:var(--text-main);font-size:1.55rem;line-height:1.25;margin-bottom:.5rem;font-family:'Plus Jakarta Sans','PJS Fallback','Inter',sans-serif}
 .dw-free-block.dwfb-theme>p{color:var(--text-muted);font-size:.95rem;margin:0 0 1.4rem}
 .dwfb-theme .dw-free-links{gap:1rem}
@@ -337,7 +337,7 @@ src="https://www.facebook.com/tr?id=1186727650437133&ev=PageView&noscript=1"
 .dwfb-arrow{margin-top:auto;align-self:flex-end;color:var(--navy);font-weight:800}
 .dwfb-theme .dw-free-link:active{transform:scale(.97)}
 .dwfb-theme .dw-free-link:focus-visible{outline:3px solid var(--dw-focus-ring);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.dwfb-theme .dw-free-link:hover{transform:translateY(-3px);opacity:.96;box-shadow:0 10px 24px rgba(15,23,42,.08)}}
+@media (hover:hover) and (pointer:fine){.dwfb-theme .dw-free-link:hover{transform:translateY(-3px);opacity:.96;box-shadow:0 10px 24px var(--dw-ink-a08)}}
 .dwfb-cta{margin-top:1.6rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
 .dwfb-main-cta{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;background:var(--accent);color:var(--dw-ink-on-green);font-weight:800;font-size:1.05rem;padding:1rem 1.8rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),opacity 160ms cubic-bezier(0.23,1,0.32,1)}
 .dwfb-main-cta:active{transform:scale(.97)}
